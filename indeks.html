@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Trigonometri — MA Sirojuth Tholibiin Mootilango</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            emeraldMadrasah: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            goldMadrasah: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- MathJax v3 (tex-svg.js) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      },
+      svg: {
+        fontCache: 'global'
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- html2canvas & jsPDF for PDF/PNG Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <style>
+    /* CSS Wajib MathJax agar rumus inline tidak turun baris */
+    mjx-container[jax="SVG"] {
+      display: inline-block !important;
+      vertical-align: middle;
+    }
+    mjx-container[jax="SVG"] > svg {
+      display: inline !important;
+      vertical-align: middle;
+    }
+
+    :root {
+      --font-scale: 1;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 48%, #fffbeb 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Pola geometris Islami halus */
+    .islamic-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(4, 120, 87, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 45%);
+    }
+
+    .stage-enter {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(4, 120, 87, 0.14);
+    }
+
+    /* Custom range slider */
+    input[type="range"].madrasah-slider {
+      accent-color: #047857;
+    }
+  </style>
+</head>
+<body class="min-h-screen islamic-pattern flex flex-col">
+
+  <!-- Toast / Empathetic Notification Banner -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- =========================================================
+       STAGE 1: SPLASH SCREEN
+       ========================================================= -->
+  <section id="stage-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-950 text-white px-6 transition-opacity duration-500">
+    <div class="max-w-md w-full text-center flex flex-col items-center gap-5">
+      <div class="relative w-24 h-24 rounded-full bg-white/95 p-2 shadow-2xl ring-4 ring-amber-400/70 flex items-center justify-center">
+        <img
+          src="https://iili.io/Dk2RRmC7.png"
+          alt="Logo MA Sirojuth Tholibiin Mootilango"
+          class="w-full h-full object-contain rounded-full"
+          onerror="handleLogoFallback(this)"
+        />
+      </div>
+      <div class="space-y-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-wide uppercase">
+          Kurikulum Berbasis Cinta • Numerasi Inklusif
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          MPI Trigonometri
+        </h1>
+        <p class="text-emerald-100 text-sm sm:text-base font-medium">
+          MA Sirojuth Tholibiin Mootilango
+        </p>
+        <p class="text-emerald-200/80 text-xs">
+          Kabupaten Gorontalo • Fase E / Kelas X
+        </p>
+      </div>
+
+      <!-- Smooth Progress Bar -->
+      <div class="w-full max-w-xs space-y-2 mt-2">
+        <div class="w-full h-2.5 bg-emerald-950/80 rounded-full overflow-hidden border border-emerald-500/30">
+          <div id="splash-progress" class="h-full w-0 bg-gradient-to-r from-amber-400 to-emerald-300 rounded-full transition-all duration-150"></div>
+        </div>
+        <p id="splash-status" class="text-xs text-emerald-200/90">Menyiapkan ruang belajar penuh cinta...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GLOBAL HEADER (Visible on Stages 2, 3, 4, 5)
+       ========================================================= -->
+  <header id="global-header" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+      <!-- Brand / Back to Menu -->
+      <button type="button" onclick="navigateToCoverOrMenu()" class="flex items-center gap-2.5 text-left rounded-xl hover:bg-emerald-50 px-2 py-1 transition">
+        <img
+          src="https://iili.io/Dk2RRmC7.png"
+          alt="Logo Sekolah"
+          class="w-9 h-9 rounded-full object-contain bg-emerald-50 border border-emerald-200 p-0.5 shrink-0"
+          onerror="handleLogoFallback(this)"
+        />
+        <div class="leading-tight">
+          <div class="text-xs sm:text-sm font-bold text-emerald-900">MPI Trigonometri</div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">MA Sirojuth Tholibiin Mootilango</div>
+        </div>
+      </button>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Font Size Controls -->
+        <div class="flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200" title="Pengaturan Ukuran Huruf">
+          <button type="button" onclick="changeFontScale(-0.08)" class="px-2.5 py-1 text-xs font-bold rounded-full hover:bg-white text-slate-700 transition" aria-label="Perkecil huruf">A-</button>
+          <button type="button" onclick="resetFontScale()" class="px-2 py-1 text-xs font-semibold rounded-full hover:bg-white text-slate-700 transition" aria-label="Ukuran huruf normal">A</button>
+          <button type="button" onclick="changeFontScale(0.08)" class="px-2.5 py-1 text-xs font-bold rounded-full hover:bg-white text-slate-700 transition" aria-label="Perbesar huruf">A+</button>
+        </div>
+
+        <!-- Volume Popover Toggle -->
+        <div class="relative">
+          <button type="button" onclick="toggleVolumePopover()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition" aria-label="Pengaturan Volume">
+            <span id="volume-icon">🔊</span>
+            <span id="volume-label" class="hidden md:inline">80%</span>
+          </button>
+          <div id="volume-popover" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-emerald-100 p-4 z-50">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-700">Volume Audio Interaktif</span>
+              <button type="button" onclick="toggleMute()" id="mute-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 hover:bg-amber-200">
+                Mute
+              </button>
+            </div>
+            <input id="volume-slider" type="range" min="0" max="100" value="80" oninput="setVolume(this.value)" class="w-full madrasah-slider cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>0%</span>
+              <span id="volume-percent-text">80%</span>
+              <span>100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress & PDF Export Modal -->
+        <button type="button" onclick="openModal('modal-progress')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+          <span>📊</span>
+          <span class="hidden sm:inline">Progres</span>
+          <span id="header-progress-badge" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">0%</span>
+        </button>
+
+        <!-- Certificate Button (unlocks when all completed, also previewable if completed) -->
+        <button type="button" id="header-cert-btn" onclick="openCertificateModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
+          <span>🏅</span>
+          <span class="hidden sm:inline">Sertifikat</span>
+        </button>
+
+        <!-- Reset Progress -->
+        <button type="button" onclick="openModal('modal-reset')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition" title="Reset Progres Belajar">
+          <span>↺</span>
+          <span class="hidden lg:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- =========================================================
+         STAGE 2: COVER APLIKASI
+         ========================================================= -->
+    <section id="stage-cover" class="hidden stage-enter relative glass-card rounded-3xl shadow-xl p-6 sm:p-10 md:p-12 overflow-hidden">
+      <!-- Top-Right 2 Circular Buttons -->
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2.5 z-10">
+        <button
+          type="button"
+          onclick="openModal('modal-info')"
+          class="w-11 h-11 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-700/20 shadow-md flex items-center justify-center font-serif font-bold text-lg transition hover:scale-105"
+          title="Informasi Mata Pelajaran & Tujuan Pembelajaran"
+          aria-label="Informasi"
+        >
+          i
+        </button>
+        <button
+          type="button"
+          onclick="openModal('modal-developer')"
+          class="w-11 h-11 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-600/25 shadow-md flex items-center justify-center transition hover:scale-105"
+          title="Profil Pengembang"
+          aria-label="Profil Pengembang"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-5 pt-4 sm:pt-2">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-2 shadow-lg ring-4 ring-emerald-700/15 flex items-center justify-center">
+          <img
+            src="https://iili.io/Dk2RRmC7.png"
+            alt="Logo MA Sirojuth Tholibiin Mootilango"
+            class="w-full h-full object-contain rounded-full"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-700/10 text-emerald-900 text-xs sm:text-sm font-semibold">
+            <span>Fase E / Kelas X</span>
+            <span>•</span>
+            <span>Matematika (KBC)</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-950 tracking-tight leading-tight">
+            Konsep Dasar Perbandingan Trigonometri
+          </h1>
+          <p class="text-base sm:text-lg font-semibold text-amber-700">
+            MA Sirojuth Tholibiin Mootilango
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Media Pembelajaran Interaktif berbasis numerasi inklusif &amp; Kurikulum Berbasis Cinta: temukan makna rasio segitiga siku-siku dengan hangat, visual, dan penuh rasa ingin tahu.
+          </p>
+        </div>
+
+        <!-- Prominent CTA Button -->
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="goToStage('identity')"
+            class="px-9 py-4 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold text-base sm:text-lg shadow-lg shadow-emerald-900/20 hover:shadow-xl transition transform hover:-translate-y-0.5 inline-flex items-center gap-3"
+          >
+            <span>Mulai Belajar</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Subtle Quick Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-4 text-left">
+          <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/70">
+            <div class="text-xs font-bold text-emerald-800">Visual &amp; Kinestetik</div>
+            <p class="text-xs text-slate-600 mt-0.5">Kanvas interaktif sudut $\theta$ &amp; skala kesebangunan $k$.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70">
+            <div class="text-xs font-bold text-amber-800">Scaffolding Hangat</div>
+            <p class="text-xs text-slate-600 mt-0.5">Petunjuk bertahap tanpa menghakimi saat mencoba.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-xs font-bold text-slate-800">Rekam Jejak &amp; Sertifikat</div>
+            <p class="text-xs text-slate-600 mt-0.5">Simpan otomatis di perangkat + ekspor PDF &amp; PNG.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: FORM IDENTITAS SISWA
+         ========================================================= -->
+    <section id="stage-identity" class="hidden stage-enter max-w-xl mx-auto glass-card rounded-3xl shadow-xl p-6 sm:p-9">
+      <div class="space-y-2 mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahap 3 • Identitas Siswa</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">Mari Berkenalan</h2>
+        <p class="text-sm text-slate-600">
+          Nama dan kelas akan tersimpan otomatis di perangkat ini agar progres belajar serta sertifikatmu tetap terjaga.
+        </p>
+      </div>
+
+      <form id="identity-form" onsubmit="handleIdentitySubmit(event)" class="space-y-4">
+        <div>
+          <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+          <input
+            id="student-name"
+            type="text"
+            required
+            placeholder="Contoh: Ahmad Fauzan"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none bg-white text-slate-800"
+          />
+        </div>
+        <div>
+          <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas</label>
+          <input
+            id="student-class"
+            type="text"
+            required
+            placeholder="Contoh: X IPA 1 / Fase E"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none bg-white text-slate-800"
+          />
+        </div>
+        <p id="identity-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="goToStage('cover')" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+            ← Kembali
+          </button>
+          <button type="submit" class="flex-1 px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md transition">
+            Simpan &amp; Lanjutkan →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4: SELAMAT DATANG & PETUNJUK PENGGUNAAN
+         ========================================================= -->
+    <section id="stage-welcome" class="hidden stage-enter max-w-3xl mx-auto glass-card rounded-3xl shadow-xl p-6 sm:p-9 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-100 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Tahap 4 • Selamat Datang</span>
+          <h2 id="welcome-greeting" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">
+            Ahlan wa Sahlan!
+          </h2>
+          <p id="welcome-sub" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <button type="button" onclick="goToStage('identity')" class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+          Ubah Identitas
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/70 space-y-1.5">
+          <div class="text-sm font-bold text-emerald-900">1. Alur Buka-Kunci Bertahap</div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Selesaikan <strong>Belajar</strong> untuk membuka <strong>Bermain</strong>, lalu selesaikan <strong>Bermain</strong> untuk membuka <strong>Berlatih</strong>. <strong>Referensi</strong> dapat dibuka kapan saja.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 space-y-1.5">
+          <div class="text-sm font-bold text-amber-900">2. Belajar Tanpa Takut Salah</div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Gunakan petunjuk bertahap (<em>scaffolding</em>) saat menjawab soal. Setiap usaha adalah bagian dari proses memahami.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="text-sm font-bold text-slate-800">3. Kenyamanan Visual &amp; Audio</div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Atur ukuran huruf (<strong>A- / A / A+</strong>) dan volume audio langsung dari bilah atas.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/60 space-y-1.5">
+          <div class="text-sm font-bold text-emerald-900">4. Progres &amp; Sertifikat</div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Setelah menuntaskan tahapan utama, sertifikat penghargaan otomatis terbuka dan dapat diunduh (PDF/PNG).
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="goToStage('identity')" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          ← Kembali
+        </button>
+        <button type="button" onclick="goToStage('menu')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold text-sm sm:text-base shadow-lg transition">
+          Masuk ke Menu Utama MPI →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 5: MENU UTAMA MPI + SUB-MODUL
+         ========================================================= -->
+    <section id="stage-menu" class="hidden stage-enter space-y-6">
+      <!-- Student Summary Banner -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Menu Utama MPI</span>
+          <h2 id="menu-student-title" class="text-xl sm:text-2xl font-extrabold text-emerald-950"></h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Konsep Dasar Perbandingan Trigonometri • Fase E / Kelas X
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Total Poin</div>
+            <div id="menu-total-points" class="text-xl font-extrabold text-amber-600">0</div>
+          </div>
+          <div class="w-32 sm:w-40">
+            <div class="flex justify-between text-xs font-semibold text-emerald-900 mb-1">
+              <span>Progres</span>
+              <span id="menu-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden">
+              <div id="menu-progress-bar" class="h-full bg-emerald-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Menu Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. BELAJAR -->
+        <button type="button" onclick="openModule('belajar')" class="group text-left glass-card rounded-3xl p-5 shadow-md hover:shadow-xl border-2 border-emerald-700/20 hover:border-emerald-600 transition flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-bold">📐</span>
+              <span id="badge-belajar" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                🔓 Terbuka
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-emerald-950 group-hover:text-emerald-700">Belajar</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Eksplorasi kanvas interaktif sudut $\theta$, skala $k$, dan 6 perbandingan trigonometri.
+            </p>
+          </div>
+          <div class="text-xs font-bold text-emerald-700 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span id="status-belajar">Belum selesai</span>
+            <span>Buka →</span>
+          </div>
+        </button>
+
+        <!-- 2. BERMAIN -->
+        <button type="button" id="card-bermain" onclick="openModule('bermain')" class="group text-left glass-card rounded-3xl p-5 shadow-md transition flex flex-col justify-between gap-4 border-2 border-slate-200">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-bold">🎮</span>
+              <span id="badge-bermain" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">
+                🔒 Terkunci
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800">Bermain</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mini-game "Tebak Rasio &amp; Kesebangunan" dengan skor dan efek suara Web Audio.
+            </p>
+          </div>
+          <div class="text-xs font-bold text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span id="status-bermain">Selesaikan Belajar dulu</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <!-- 3. BERLATIH -->
+        <button type="button" id="card-berlatih" onclick="openModule('berlatih')" class="group text-left glass-card rounded-3xl p-5 shadow-md transition flex flex-col justify-between gap-4 border-2 border-slate-200">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl font-bold">✍️</span>
+              <span id="badge-berlatih" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">
+                🔒 Terkunci
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800">Berlatih</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Latihan soal pilihan ganda &amp; isian rasio dengan petunjuk bertahap KBC dan pembahasan.
+            </p>
+          </div>
+          <div class="text-xs font-bold text-slate-500 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span id="status-berlatih">Selesaikan Bermain dulu</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <!-- 4. REFERENSI -->
+        <button type="button" onclick="openModule('referensi')" class="group text-left glass-card rounded-3xl p-5 shadow-md hover:shadow-xl border-2 border-amber-500/25 hover:border-amber-500 transition flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-xl font-bold border border-emerald-200">📚</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+                🔓 Terbuka
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-emerald-950 group-hover:text-amber-700">Referensi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Glosarium 6 perbandingan trigonometri, tabel sudut istimewa, dan pengayaan.
+            </p>
+          </div>
+          <div class="text-xs font-bold text-amber-700 flex items-center justify-between pt-2 border-t border-slate-100">
+            <span>Selalu tersedia</span>
+            <span>Buka →</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Active Sub-Module Workspace -->
+      <div id="module-workspace" class="hidden stage-enter glass-card rounded-3xl shadow-xl p-5 sm:p-8 border border-emerald-900/15">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span id="workspace-icon" class="text-2xl">📐</span>
+            <div>
+              <h3 id="workspace-title" class="text-xl sm:text-2xl font-extrabold text-emerald-950"></h3>
+              <p id="workspace-subtitle" class="text-xs sm:text-sm text-slate-500"></p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModule()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            ← Kembali ke Menu
+          </button>
+        </div>
+
+        <!-- SUB-MODUL: BELAJAR -->
+        <div id="mod-belajar" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Canvas Column -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-slate-900 rounded-2xl p-3 shadow-inner">
+                <canvas id="trig-canvas" class="w-full h-[300px] sm:h-[360px] rounded-xl bg-slate-950 block"></canvas>
+              </div>
+
+              <!-- Sliders -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-bold text-emerald-950 mb-1">
+                    <span>Sudut Lancip ($\theta$)</span>
+                    <span id="theta-val" class="text-emerald-700">37°</span>
+                  </div>
+                  <input id="theta-slider" type="range" min="15" max="75" value="37" oninput="updateCanvas()" class="w-full madrasah-slider cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-bold text-amber-950 mb-1">
+                    <span>Skala Kesebangunan ($k$)</span>
+                    <span id="scale-val" class="text-amber-700">1.0×</span>
+                  </div>
+                  <input id="scale-slider" type="range" min="0.6" max="1.6" step="0.1" value="1.0" oninput="updateCanvas()" class="w-full madrasah-slider cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <strong>Bukti Kesebangunan:</strong> Coba geser skala $k$ dari $0{,}6\times$ ke $1{,}6\times$ pada sudut $\theta$ yang sama. Panjang sisi berubah, tetapi nilai $\sin\theta$, $\cos\theta$, $\tan\theta$, $\csc\theta$, $\sec\theta$, dan $\cot\theta$ tetap!
+              </div>
+            </div>
+
+            <!-- Ratios & Scaffolding Column -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <h4 class="font-bold text-emerald-950 text-sm sm:text-base">Nilai 6 Perbandingan Trigonometri</h4>
+                <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/60">
+                    <div class="text-slate-600">$\sin\theta = \frac{\text{de}}{\text{mi}}$</div>
+                    <div id="val-sin" class="text-lg font-extrabold text-emerald-800 mt-0.5">0.602</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/60">
+                    <div class="text-slate-600">$\cos\theta = \frac{\text{sa}}{\text{mi}}$</div>
+                    <div id="val-cos" class="text-lg font-extrabold text-emerald-800 mt-0.5">0.799</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/60">
+                    <div class="text-slate-600">$\tan\theta = \frac{\text{de}}{\text{sa}}$</div>
+                    <div id="val-tan" class="text-lg font-extrabold text-amber-800 mt-0.5">0.754</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-slate-600">$\csc\theta = \frac{\text{mi}}{\text{de}}$</div>
+                    <div id="val-csc" class="text-lg font-extrabold text-slate-800 mt-0.5">1.662</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-slate-600">$\sec\theta = \frac{\text{mi}}{\text{sa}}$</div>
+                    <div id="val-sec" class="text-lg font-extrabold text-slate-800 mt-0.5">1.252</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-slate-600">$\cot\theta = \frac{\text{sa}}{\text{de}}$</div>
+                    <div id="val-cot" class="text-lg font-extrabold text-slate-800 mt-0.5">1.327</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step-by-step Scaffolding Example -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-emerald-950 text-sm">Contoh Bertahap (Scaffolding)</h4>
+                  <span id="example-step-indicator" class="text-xs font-semibold text-emerald-700">Langkah 1/3</span>
+                </div>
+                <p id="example-step-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                <div class="flex items-center justify-between pt-1">
+                  <button type="button" onclick="prevExampleStep()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">← Sebelumnya</button>
+                  <button type="button" onclick="nextExampleStep()" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-xs font-semibold text-emerald-900">Langkah Berikutnya →</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="completeBelajar()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold text-sm sm:text-base shadow-md transition">
+                ✓ Selesaikan Tahap Belajar &amp; Buka Bermain
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-MODUL: BERMAIN -->
+        <div id="mod-bermain" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <div>
+              <h4 class="font-extrabold text-amber-950 text-base sm:text-lg">Tebak Rasio &amp; Kesebangunan</h4>
+              <p id="game-progress-label" class="text-xs sm:text-sm text-amber-800">Ronde 1 dari 5</p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <div class="text-xs text-amber-700">Skor Game</div>
+                <div id="game-score" class="text-xl font-extrabold text-emerald-800">0</div>
+              </div>
+              <button type="button" onclick="initGame()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold text-amber-900 hover:bg-amber-100">
+                Ulangi
+              </button>
+            </div>
+          </div>
+
+          <div id="game-card" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div id="game-question" class="text-base sm:text-lg font-bold text-slate-900"></div>
+            <div id="game-hint" class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5"></div>
+            <div id="game-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="game-feedback" class="hidden text-xs sm:text-sm rounded-xl p-3.5 font-medium"></div>
+            <div class="flex justify-end">
+              <button type="button" id="game-next-btn" onclick="nextGameRound()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                Ronde Berikutnya →
+              </button>
+            </div>
+          </div>
+
+          <div id="game-summary" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-3">
+            <div class="text-3xl">🎉</div>
+            <h4 class="text-xl font-extrabold text-emerald-950">Permainan Selesai!</h4>
+            <p id="game-summary-text" class="text-sm text-slate-700"></p>
+            <button type="button" onclick="completeBermain()" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md">
+              ✓ Selesaikan Tahap Bermain &amp; Buka Berlatih
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-MODUL: BERLATIH -->
+        <div id="mod-berlatih" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-4">
+            <div>
+              <h4 class="font-extrabold text-sky-950 text-base sm:text-lg">Latihan Soal Numerasi Inklusif</h4>
+              <p class="text-xs sm:text-sm text-sky-800">Campuran pilihan ganda &amp; isian rasio dengan petunjuk KBC.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-sky-700">Nilai Latihan</div>
+              <div id="practice-score-display" class="text-xl font-extrabold text-emerald-800">0 / 100</div>
+            </div>
+          </div>
+
+          <div id="practice-questions" class="space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="submitPractice()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-bold text-sm sm:text-base shadow-md">
+              Kumpulkan &amp; Hitung Nilai Latihan
+            </button>
+            <div id="practice-result-banner" class="hidden text-sm font-bold text-emerald-900 bg-emerald-100 px-4 py-2.5 rounded-xl"></div>
+          </div>
+        </div>
+
+        <!-- SUB-MODUL: REFERENSI -->
+        <div id="mod-referensi" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Glossary -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+              <h4 class="font-extrabold text-emerald-950 text-base">Glosarium 6 Perbandingan Trigonometri</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li><strong>Sinus ($\sin\theta$):</strong> $\frac{\text{sisi depan}}{\text{sisi miring}}$</li>
+                <li><strong>Kosinus ($\cos\theta$):</strong> $\frac{\text{sisi samping}}{\text{sisi miring}}$</li>
+                <li><strong>Tangen ($\tan\theta$):</strong> $\frac{\text{sisi depan}}{\text{sisi samping}}$</li>
+                <li><strong>Kosekan ($\csc\theta$):</strong> $\frac{\text{sisi miring}}{\text{sisi depan}} = \frac{1}{\sin\theta}$</li>
+                <li><strong>Sekan ($\sec\theta$):</strong> $\frac{\text{sisi miring}}{\text{sisi samping}} = \frac{1}{\cos\theta}$</li>
+                <li><strong>Kotangen ($\cot\theta$):</strong> $\frac{\text{sisi samping}}{\text{sisi depan}} = \frac{1}{\tan\theta}$</li>
+              </ul>
+            </div>
+
+            <!-- Special Angles Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 overflow-x-auto">
+              <h4 class="font-extrabold text-emerald-950 text-base">Tabel Sudut Istimewa</h4>
+              <table class="w-full text-xs sm:text-sm border-collapse text-center">
+                <thead>
+                  <tr class="bg-emerald-700 text-white">
+                    <th class="p-2 rounded-tl-lg">Rasio</th>
+                    <th class="p-2">$0^\circ$</th>
+                    <th class="p-2">$30^\circ$</th>
+                    <th class="p-2">$45^\circ$</th>
+                    <th class="p-2">$60^\circ$</th>
+                    <th class="p-2 rounded-tr-lg">$90^\circ$</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-2 font-semibold text-left">$\sin\theta$</td>
+                    <td class="p-2">$0$</td>
+                    <td class="p-2">$\frac{1}{2}$</td>
+                    <td class="p-2">$\frac{1}{2}\sqrt{2}$</td>
+                    <td class="p-2">$\frac{1}{2}\sqrt{3}$</td>
+                    <td class="p-2">$1$</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-left">$\cos\theta$</td>
+                    <td class="p-2">$1$</td>
+                    <td class="p-2">$\frac{1}{2}\sqrt{3}$</td>
+                    <td class="p-2">$\frac{1}{2}\sqrt{2}$</td>
+                    <td class="p-2">$\frac{1}{2}$</td>
+                    <td class="p-2">$0$</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-left">$\tan\theta$</td>
+                    <td class="p-2">$0$</td>
+                    <td class="p-2">$\frac{1}{3}\sqrt{3}$</td>
+                    <td class="p-2">$1$</td>
+                    <td class="p-2">$\sqrt{3}$</td>
+                    <td class="p-2">$\infty$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-2">
+            <h4 class="font-extrabold text-amber-950 text-sm sm:text-base">Pengayaan: Makna Cinta &amp; Ketelitian dalam Kesebangunan</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Dalam Kurikulum Berbasis Cinta, matematika melatih kita melihat konsistensi hakikat di balik perubahan ukuran. Dua segitiga siku-siku yang sebangun boleh berbeda panjang sisinya, tetapi sudut lancipnya menjaga rasio perbandingan trigonometri tetap setia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+
+  <!-- Modal 1: Info Mata Pelajaran & Tujuan Pembelajaran -->
+  <div id="modal-info" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-emerald-950">Informasi Pembelajaran</h3>
+        <button type="button" onclick="closeModal('modal-info')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-700">
+        <div class="grid grid-cols-2 gap-2 bg-emerald-50 p-3.5 rounded-2xl text-xs sm:text-sm">
+          <div><span class="text-slate-500">Mata Pelajaran:</span><br><strong>Matematika</strong></div>
+          <div><span class="text-slate-500">Fase / Kelas:</span><br><strong>Fase E / Kelas X</strong></div>
+          <div class="col-span-2"><span class="text-slate-500">Topik Pokok:</span><br><strong>Konsep Dasar Perbandingan Trigonometri</strong></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-emerald-900 mb-1.5">Tujuan Pembelajaran:</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm leading-relaxed">
+            <li>Menemukan dan mendefinisikan enam perbandingan trigonometri dasar (sinus, kosinus, tangen, kosekan, sekan, dan kotangen) berdasarkan rasio sisi-sisi pada segitiga siku-siku secara akurat.</li>
+            <li>Menganalisis sifat kesebangunan segitiga siku-siku untuk membuktikan bahwa nilai perbandingan trigonometri hanya bergantung pada besar sudut lancipnya, bukan panjang sisinya.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeModal('modal-info')" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Profil Pengembang -->
+  <div id="modal-developer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 text-center">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 text-left">
+        <h3 class="text-lg font-extrabold text-emerald-950">Profil Pengembang</h3>
+        <button type="button" onclick="closeModal('modal-developer')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <img
+          src="https://iili.io/LB2scfo4.jpg"
+          alt="Foto Pengembang - Suliastiawan, S.Pd"
+          class="w-28 h-28 rounded-full object-cover ring-4 ring-amber-400/70 shadow-md bg-emerald-50"
+          onerror="handlePhotoFallback(this)"
+        />
+        <div>
+          <h4 class="text-xl font-extrabold text-emerald-950">Suliastiawan, S.Pd</h4>
+          <p class="text-sm font-semibold text-amber-700">MA Sirojuth Tholibiin Mootilango</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Guru Matematika MA • Pengembang Media Digital Numerasi Inklusif
+          </p>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal('modal-developer')" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Progres Belajar & Ekspor PDF -->
+  <div id="modal-progress" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-emerald-950">Progres Belajar Siswa</h3>
+        <button type="button" onclick="closeModal('modal-progress')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+
+      <div id="progress-export-area" class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3 text-sm">
+        <div class="flex justify-between items-center border-b border-emerald-200/70 pb-2">
+          <div>
+            <div id="prog-name" class="font-extrabold text-emerald-950">-</div>
+            <div id="prog-class" class="text-xs text-slate-600">-</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Total Poin</div>
+            <div id="prog-points" class="text-lg font-extrabold text-amber-700">0</div>
+          </div>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between"><span>1. Belajar (Kanvas &amp; Scaffolding)</span><strong id="prog-belajar">Belum</strong></div>
+          <div class="flex justify-between"><span>2. Bermain (Skor Game)</span><strong id="prog-bermain">Belum</strong></div>
+          <div class="flex justify-between"><span>3. Berlatih (Nilai Latihan)</span><strong id="prog-berlatih">Belum</strong></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-end">
+        <button type="button" onclick="exportProgressPDF()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm">
+          📄 Unduh Progres PDF
+        </button>
+        <button type="button" onclick="closeModal('modal-progress')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Sertifikat Penyelesaian (PDF & PNG) -->
+  <div id="modal-certificate" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[94vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-emerald-950">🏅 Sertifikat Penyelesaian MPI</h3>
+        <button type="button" onclick="closeModal('modal-certificate')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+      </div>
+
+      <!-- Certificate Canvas/DOM -->
+      <div id="certificate-card" class="relative bg-gradient-to-br from-emerald-50 via-white to-amber-50 border-4 border-emerald-800 rounded-2xl p-6 sm:p-9 text-center space-y-4">
+        <div class="border-2 border-amber-500/60 rounded-xl p-5 sm:p-7 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+            Piagam Penghargaan Numerasi Inklusif
+          </div>
+          <h4 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">
+            Sertifikat Penyelesaian
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600">Diberikan dengan bangga kepada:</p>
+          <div id="cert-name" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 border-b-2 border-amber-400 inline-block px-6 pb-1">
+            Nama Siswa
+          </div>
+          <p id="cert-class" class="text-xs sm:text-sm font-semibold text-slate-700">Kelas: -</p>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+            Telah menyelesaikan seluruh tahapan <strong>MPI Konsep Dasar Perbandingan Trigonometri</strong> (Fase E / Kelas X) berbasis Kurikulum Berbasis Cinta di <strong>MA Sirojuth Tholibiin Mootilango</strong>.
+          </p>
+          <div id="cert-performance" class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold">
+            Total Poin: 0 • Nilai Latihan: 0/100
+          </div>
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+            <div>
+              <div>Tanggal Penyelesaian</div>
+              <strong id="cert-date" class="text-slate-800">-</strong>
+            </div>
+            <div>
+              <div>Pengembang / Guru Mapel</div>
+              <strong class="text-emerald-950">Suliastiawan, S.Pd</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 justify-end">
+        <button type="button" onclick="downloadCertificatePNG()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm">
+          🖼️ Unduh PNG
+        </button>
+        <button type="button" onclick="downloadCertificatePDF()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm">
+          📄 Unduh PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Reset Progress Confirmation (NO alert/confirm) -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-rose-700">Reset Progres Belajar?</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Tindakan ini akan menghapus progres belajar, skor permainan, nilai latihan, dan status sertifikat yang tersimpan di perangkat ini.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-reset')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+          Ya, Reset Progres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       STORAGE & STATE MANAGEMENT
+       ========================================================= */
+    const STORAGE_KEY = 'mpi_trig_kbc_state_v1';
+
+    const defaultState = {
+      student: { name: '', className: '' },
+      progress: {
+        belajarDone: false,
+        bermainDone: false,
+        berlatihDone: false,
+        gameScore: 0,
+        practiceScore: 0,
+        points: 0,
+        completedAt: null
+      },
+      settings: {
+        fontScale: 1,
+        volume: 80,
+        muted: false
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          student: { ...defaultState.student, ...(parsed.student || {}) },
+          progress: { ...defaultState.progress, ...(parsed.progress || {}) },
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Penyimpanan lokal penuh atau dibatasi browser.', 'warn');
+      }
+    }
+
+    /* =========================================================
+       IMAGE FALLBACKS (NO ALERT)
+       ========================================================= */
+    function handleLogoFallback(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
+        '<circle cx="60" cy="60" r="56" fill="#047857" stroke="#f59e0b" stroke-width="6"/>' +
+        '<text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="30" font-weight="800">MSTM</text>' +
+        '</svg>'
+      );
+    }
+
+    function handlePhotoFallback(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">' +
+        '<circle cx="70" cy="70" r="68" fill="#065f46" stroke="#fbbf24" stroke-width="5"/>' +
+        '<text x="70" y="80" text-anchor="middle" fill="#fef3c7" font-family="Inter,sans-serif" font-size="42" font-weight="800">S</text>' +
+        '</svg>'
+      );
+    }
+
+    /* =========================================================
+       WEB AUDIO API SOUND EFFECTS
+       ========================================================= */
+    let audioCtx = null;
+
+    function playTone(freq = 523.25, duration = 0.14, type = 'sine') {
+      if (state.settings.muted || state.settings.volume <= 0) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        const vol = (state.settings.volume / 100) * 0.18;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleVolumePopover() {
+      document.getElementById('volume-popover').classList.toggle('hidden');
+    }
+
+    function setVolume(val) {
+      state.settings.volume = Number(val);
+      if (state.settings.volume > 0) state.settings.muted = false;
+      saveState();
+      syncSettingsUI();
+      playTone(660, 0.08, 'sine');
+    }
+
+    function toggleMute() {
+      state.settings.muted = !state.settings.muted;
+      saveState();
+      syncSettingsUI();
+    }
+
+    function changeFontScale(delta) {
+      state.settings.fontScale = Math.min(1.32, Math.max(0.84, Number((state.settings.fontScale + delta).toFixed(2))));
+      saveState();
+      syncSettingsUI();
+    }
+
+    function resetFontScale() {
+      state.settings.fontScale = 1;
+      saveState();
+      syncSettingsUI();
+    }
+
+    function syncSettingsUI() {
+      document.documentElement.style.setProperty('--font-scale', state.settings.fontScale);
+      const v = state.settings.muted ? 0 : state.settings.volume;
+      document.getElementById('volume-slider').value = state.settings.volume;
+      document.getElementById('volume-label').textContent = `${v}%`;
+      document.getElementById('volume-percent-text').textContent = `${v}%`;
+      document.getElementById('volume-icon').textContent = state.settings.muted || v === 0 ? '🔇' : '🔊';
+      document.getElementById('mute-btn').textContent = state.settings.muted ? 'Unmute' : 'Mute';
+    }
+
+    /* =========================================================
+       TOAST & MODALS
+       ========================================================= */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-emerald-900 text-white border-emerald-400',
+        success: 'bg-emerald-700 text-white border-amber-300',
+        warn: 'bg-amber-700 text-white border-amber-300'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold stage-enter ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 320);
+      }, 3200);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'modal-progress') refreshProgressModal();
+      typesetMath();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* =========================================================
+       MATHJAX TYPESET HELPER
+       ========================================================= */
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise().catch(() => {});
+      }
+    }
+
+    /* =========================================================
+       STAGE NAVIGATION
+       ========================================================= */
+    const STAGES = ['cover', 'identity', 'welcome', 'menu'];
+    let currentStage = 'cover';
+
+    function goToStage(stage) {
+      currentStage = stage;
+      document.getElementById('global-header').classList.remove('hidden');
+      STAGES.forEach(s => {
+        document.getElementById(`stage-${s}`).classList.toggle('hidden', s !== stage);
+      });
+
+      if (stage === 'identity') {
+        document.getElementById('student-name').value = state.student.name || '';
+        document.getElementById('student-class').value = state.student.className || '';
+      } else if (stage === 'welcome') {
+        document.getElementById('welcome-greeting').textContent = `Ahlan wa Sahlan, ${state.student.name}!`;
+        document.getElementById('welcome-sub').textContent = `Kelas ${state.student.className} • Siap menjelajah trigonometri penuh cinta.`;
+      } else if (stage === 'menu') {
+        refreshMenuUI();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      typesetMath();
+    }
+
+    function navigateToCoverOrMenu() {
+      if (state.student.name && state.student.className) {
+        goToStage('menu');
+      } else {
+        goToStage('cover');
+      }
+    }
+
+    function handleIdentitySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const className = document.getElementById('student-class').value.trim();
+      const errEl = document.getElementById('identity-error');
+      if (name.length < 2 || className.length < 1) {
+        errEl.textContent = 'Mohon lengkapi Nama Lengkap dan Kelas terlebih dahulu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      state.student.name = name;
+      state.student.className = className;
+      saveState();
+      playTone(587.33, 0.14, 'triangle');
+      goToStage('welcome');
+    }
+
+    /* =========================================================
+       MENU & SEQUENTIAL LOCK/UNLOCK
+       ========================================================= */
+    function computeProgressPercent() {
+      const p = state.progress;
+      let done = 0;
+      if (p.belajarDone) done++;
+      if (p.bermainDone) done++;
+      if (p.berlatihDone) done++;
+      return Math.round((done / 3) * 100);
+    }
+
+    function refreshMenuUI() {
+      const p = state.progress;
+      const pct = computeProgressPercent();
+
+      document.getElementById('menu-student-title').textContent =
+        `${state.student.name || 'Siswa'} (${state.student.className || '-'})`;
+      document.getElementById('menu-total-points').textContent = p.points;
+      document.getElementById('menu-progress-pct').textContent = `${pct}%`;
+      document.getElementById('menu-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-badge').textContent = `${pct}%`;
+
+      // Belajar badge
+      const bBelajar = document.getElementById('badge-belajar');
+      const sBelajar = document.getElementById('status-belajar');
+      if (p.belajarDone) {
+        bBelajar.textContent = '✓ Selesai';
+        bBelajar.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+        sBelajar.textContent = 'Selesai (+20 poin)';
+      } else {
+        bBelajar.textContent = '🔓 Terbuka';
+        bBelajar.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        sBelajar.textContent = 'Belum selesai';
+      }
+
+      // Bermain lock/unlock
+      const bBermain = document.getElementById('badge-bermain');
+      const sBermain = document.getElementById('status-bermain');
+      const cBermain = document.getElementById('card-bermain');
+      if (!p.belajarDone) {
+        bBermain.textContent = '🔒 Terkunci';
+        bBermain.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        sBermain.textContent = 'Selesaikan Belajar dulu';
+        cBermain.classList.add('opacity-80');
+      } else if (p.bermainDone) {
+        bBermain.textContent = '✓ Selesai';
+        bBermain.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500 text-white';
+        sBermain.textContent = `Skor: ${p.gameScore}`;
+        cBermain.classList.remove('opacity-80');
+      } else {
+        bBermain.textContent = '🔓 Terbuka';
+        bBermain.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+        sBermain.textContent = 'Siap dimainkan';
+        cBermain.classList.remove('opacity-80');
+      }
+
+      // Berlatih lock/unlock
+      const bBerlatih = document.getElementById('badge-berlatih');
+      const sBerlatih = document.getElementById('status-berlatih');
+      const cBerlatih = document.getElementById('card-berlatih');
+      if (!p.bermainDone) {
+        bBerlatih.textContent = '🔒 Terkunci';
+        bBerlatih.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700';
+        sBerlatih.textContent = 'Selesaikan Bermain dulu';
+        cBerlatih.classList.add('opacity-80');
+      } else if (p.berlatihDone) {
+        bBerlatih.textContent = '✓ Selesai';
+        bBerlatih.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-600 text-white';
+        sBerlatih.textContent = `Nilai: ${p.practiceScore}/100`;
+        cBerlatih.classList.remove('opacity-80');
+      } else {
+        bBerlatih.textContent = '🔓 Terbuka';
+        bBerlatih.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900';
+        sBerlatih.textContent = 'Siap dikerjakan';
+        cBerlatih.classList.remove('opacity-80');
+      }
+
+      // Certificate header button
+      const allDone = p.belajarDone && p.bermainDone && p.berlatihDone;
+      document.getElementById('header-cert-btn').classList.toggle('hidden', !allDone);
+    }
+
+    function openModule(mod) {
+      const p = state.progress;
+      if (mod === 'bermain' && !p.belajarDone) {
+        showToast('Selesaikan tahap Belajar terlebih dahulu untuk membuka Bermain.', 'warn');
+        return;
+      }
+      if (mod === 'berlatih' && !p.bermainDone) {
+        showToast('Selesaikan tahap Bermain terlebih dahulu untuk membuka Berlatih.', 'warn');
+        return;
+      }
+
+      const ws = document.getElementById('module-workspace');
+      ws.classList.remove('hidden');
+
+      ['belajar', 'bermain', 'berlatih', 'referensi'].forEach(m => {
+        document.getElementById(`mod-${m}`).classList.toggle('hidden', m !== mod);
+      });
+
+      const meta = {
+        belajar: { icon: '📐', title: 'Belajar: Eksplorasi Segitiga Siku-Siku', sub: 'Geser sudut lancip θ dan skala k untuk membuktikan kesebangunan.' },
+        bermain: { icon: '🎮', title: 'Bermain: Tebak Rasio & Kesebangunan', sub: 'Uji pemahamanmu dengan 5 ronde interaktif.' },
+        berlatih: { icon: '✍️', title: 'Berlatih: Latihan Soal Numerasi Inklusif', sub: 'Gunakan petunjuk bertahap jika membutuhkan bantuan.' },
+        referensi: { icon: '📚', title: 'Referensi: Glosarium, Tabel & Pengayaan', sub: 'Ringkasan 6 perbandingan trigonometri dan sudut istimewa.' }
+      };
+
+      document.getElementById('workspace-icon').textContent = meta[mod].icon;
+      document.getElementById('workspace-title').textContent = meta[mod].title;
+      document.getElementById('workspace-subtitle').textContent = meta[mod].sub;
+
+      if (mod === 'belajar') {
+        resizeAndDrawCanvas();
+        renderExampleStep();
+      } else if (mod === 'bermain') {
+        initGame();
+      } else if (mod === 'berlatih') {
+        renderPracticeQuestions();
+      }
+
+      ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      typesetMath();
+    }
+
+    function closeModule() {
+      document.getElementById('module-workspace').classList.add('hidden');
+    }
+
+    /* =========================================================
+       MODULE 1: BELAJAR (CANVAS + SCAFFOLDING)
+       ========================================================= */
+    const exampleSteps = [
+      'Langkah 1: Perhatikan segitiga siku-siku dengan sudut lancip θ. Sisi di hadapan θ disebut sisi depan (de), sisi di sebelah θ disebut sisi samping (sa), dan sisi terpanjang disebut miring (mi).',
+      'Langkah 2: Rasio dasar adalah sin θ = de/mi, cos θ = sa/mi, dan tan θ = de/sa. Kebalikannya adalah csc θ = mi/de, sec θ = mi/sa, dan cot θ = sa/de.',
+      'Langkah 3: Jika segitiga diperbesar dengan faktor skala k (kesebangunan), panjang de, sa, dan mi ikut dikali k, sehingga k saling mencoret dan nilai perbandingan trigonometri tetap sama!'
+    ];
+    let exampleStepIndex = 0;
+
+    function renderExampleStep() {
+      document.getElementById('example-step-indicator').textContent = `Langkah ${exampleStepIndex + 1}/3`;
+      document.getElementById('example-step-text').textContent = exampleSteps[exampleStepIndex];
+    }
+
+    function nextExampleStep() {
+      exampleStepIndex = (exampleStepIndex + 1) % exampleSteps.length;
+      renderExampleStep();
+      playTone(523, 0.08, 'sine');
+    }
+
+    function prevExampleStep() {
+      exampleStepIndex = (exampleStepIndex - 1 + exampleSteps.length) % exampleSteps.length;
+      renderExampleStep();
+      playTone(440, 0.08, 'sine');
+    }
+
+    function resizeAndDrawCanvas() {
+      const canvas = document.getElementById('trig-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      updateCanvas(rect.width, rect.height);
+    }
+
+    function updateCanvas(forcedW, forcedH) {
+      const thetaDeg = Number(document.getElementById('theta-slider').value);
+      const scaleK = Number(document.getElementById('scale-slider').value);
+      document.getElementById('theta-val').textContent = `${thetaDeg}°`;
+      document.getElementById('scale-val').textContent = `${scaleK.toFixed(1)}×`;
+
+      const rad = (thetaDeg * Math.PI) / 180;
+      const sinV = Math.sin(rad);
+      const cosV = Math.cos(rad);
+      const tanV = Math.tan(rad);
+
+      document.getElementById('val-sin').textContent = sinV.toFixed(3);
+      document.getElementById('val-cos').textContent = cosV.toFixed(3);
+      document.getElementById('val-tan').textContent = tanV.toFixed(3);
+      document.getElementById('val-csc').textContent = (1 / sinV).toFixed(3);
+      document.getElementById('val-sec').textContent = (1 / cosV).toFixed(3);
+      document.getElementById('val-cot').textContent = (1 / tanV).toFixed(3);
+
+      const canvas = document.getElementById('trig-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = forcedW || rect.width;
+      const h = forcedH || rect.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 28) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const baseHyp = Math.min(w * 0.52, h * 0.62) * scaleK;
+      const x0 = Math.max(36, w * 0.14);
+      const y0 = Math.min(h - 42, h * 0.82);
+
+      const adj = baseHyp * cosV;
+      const opp = baseHyp * sinV;
+
+      const ax = x0;
+      const ay = y0;
+      const bx = x0 + adj;
+      const by = y0;
+      const cx = x0 + adj;
+      const cy = y0 - opp;
+
+      // Triangle fill
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(cx, cy);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.fill();
+
+      // Sides
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#fbbf24'; // samping (adj)
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+
+      ctx.strokeStyle = '#34d399'; // depan (opp)
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(cx, cy); ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf8'; // miring (hyp)
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(cx, cy); ctx.stroke();
+
+      // Right angle marker
+      const sq = 12;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(bx - sq, by - sq, sq, sq);
+
+      // Theta arc
+      ctx.beginPath();
+      ctx.arc(ax, ay, 34, -rad, 0);
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 13px Inter, sans-serif';
+      ctx.fillText(`θ=${thetaDeg}°`, ax + 40, ay - 10);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText(`sa (${(adj / 25).toFixed(1)})`, (ax + bx) / 2 - 22, ay + 20);
+
+      ctx.fillStyle = '#a7f3d0';
+      ctx.fillText(`de (${(opp / 25).toFixed(1)})`, bx + 8, (by + cy) / 2);
+
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillText(`mi (${(baseHyp / 25).toFixed(1)})`, (ax + cx) / 2 - 46, (ay + cy) / 2 - 8);
+    }
+
+    function completeBelajar() {
+      if (!state.progress.belajarDone) {
+        state.progress.belajarDone = true;
+        state.progress.points += 20;
+        saveState();
+      }
+      playTone(784, 0.2, 'triangle');
+      showToast('MasyaAllah! Tahap Belajar selesai. Menu Bermain kini terbuka.', 'success');
+      refreshMenuUI();
+      openModule('bermain');
+    }
+
+    /* =========================================================
+       MODULE 2: BERMAIN (MINI-GAME)
+       ========================================================= */
+    const gameRounds = [
+      {
+        q: 'Pada segitiga siku-siku, sisi depan = 3, sisi samping = 4, sisi miring = 5. Berapakah sin θ?',
+        hint: 'Petunjuk: sin θ = sisi depan / sisi miring.',
+        options: ['3/5', '4/5', '3/4', '5/3'],
+        answer: '3/5'
+      },
+      {
+        q: 'Dengan segitiga yang sama (3, 4, 5), berapakah nilai sec θ?',
+        hint: 'Petunjuk: sec θ = kebalikan dari cos θ = sisi miring / sisi samping.',
+        options: ['5/4', '5/3', '4/5', '3/4'],
+        answer: '5/4'
+      },
+      {
+        q: 'Segitiga ABC diperbesar 3 kali secara sebangun. Bagaimana nilai tan A?',
+        hint: 'Petunjuk: faktor skala 3 muncul di pembilang dan penyebut.',
+        options: ['Tetap sama', 'Menjadi 3 kali lipat', 'Menjadi 1/3 kali', 'Menjadi 9 kali lipat'],
+        answer: 'Tetap sama'
+      },
+      {
+        q: 'Jika sin θ = 1/2 untuk sudut lancip θ, berapakah nilai csc θ?',
+        hint: 'Petunjuk: csc θ = 1 / sin θ.',
+        options: ['2', '1/2', '√3', '2/√3'],
+        answer: '2'
+      },
+      {
+        q: 'Perbandingan antara sisi samping dan sisi depan disebut...',
+        hint: 'Petunjuk: kebalikan dari tangen.',
+        options: ['Kotangen (cot)', 'Sekan (sec)', 'Kosekan (csc)', 'Kosinus (cos)'],
+        answer: 'Kotangen (cot)'
+      }
+    ];
+
+    let gameIndex = 0;
+    let gameScore = 0;
+    let gameAnswered = false;
+
+    function initGame() {
+      gameIndex = 0;
+      gameScore = 0;
+      gameAnswered = false;
+      document.getElementById('game-card').classList.remove('hidden');
+      document.getElementById('game-summary').classList.add('hidden');
+      renderGameRound();
+    }
+
+    function renderGameRound() {
+      const r = gameRounds[gameIndex];
+      gameAnswered = false;
+      document.getElementById('game-progress-label').textContent = `Ronde ${gameIndex + 1} dari ${gameRounds.length}`;
+      document.getElementById('game-score').textContent = gameScore;
+      document.getElementById('game-question').textContent = r.q;
+      document.getElementById('game-hint').textContent = r.hint;
+      document.getElementById('game-feedback').classList.add('hidden');
+      document.getElementById('game-next-btn').classList.add('hidden');
+
+      const opts = document.getElementById('game-options');
+      opts.innerHTML = '';
+      r.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-4 py-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 bg-slate-50 font-bold text-sm text-slate-800 transition text-left';
+        btn.textContent = opt;
+        btn.onclick = () => selectGameOption(opt, btn);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectGameOption(opt, btn) {
+      if (gameAnswered) return;
+      gameAnswered = true;
+      const r = gameRounds[gameIndex];
+      const fb = document.getElementById('game-feedback');
+      fb.classList.remove('hidden');
+
+      if (opt === r.answer) {
+        gameScore += 20;
+        btn.className = 'px-4 py-3 rounded-xl border-2 border-emerald-600 bg-emerald-100 font-bold text-sm text-emerald-950 text-left';
+        fb.className = 'text-xs sm:text-sm rounded-xl p-3.5 font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200';
+        fb.textContent = 'Hebat! Jawabanmu tepat (+20 poin).';
+        playTone(659.25, 0.14, 'triangle');
+      } else {
+        btn.className = 'px-4 py-3 rounded-xl border-2 border-amber-500 bg-amber-100 font-bold text-sm text-amber-950 text-left';
+        fb.className = 'text-xs sm:text-sm rounded-xl p-3.5 font-semibold bg-amber-50 text-amber-900 border border-amber-200';
+        fb.textContent = `Tidak apa-apa, ini bagian dari proses! Jawaban yang tepat adalah ${r.answer}.`;
+        playTone(330, 0.16, 'sine');
+      }
+
+      document.getElementById('game-score').textContent = gameScore;
+      document.getElementById('game-next-btn').classList.remove('hidden');
+    }
+
+    function nextGameRound() {
+      gameIndex++;
+      if (gameIndex < gameRounds.length) {
+        renderGameRound();
+      } else {
+        document.getElementById('game-card').classList.add('hidden');
+        document.getElementById('game-summary').classList.remove('hidden');
+        document.getElementById('game-summary-text').textContent =
+          `Skor akhir permainanmu: ${gameScore} dari 100 poin.`;
+      }
+    }
+
+    function completeBermain() {
+      state.progress.bermainDone = true;
+      state.progress.gameScore = Math.max(state.progress.gameScore, gameScore);
+      state.progress.points += Math.round(gameScore * 0.5);
+      saveState();
+      playTone(880, 0.22, 'triangle');
+      showToast('Tahap Bermain selesai! Menu Berlatih kini terbuka.', 'success');
+      refreshMenuUI();
+      openModule('berlatih');
+    }
+
+    /* =========================================================
+       MODULE 3: BERLATIH (PRACTICE QUESTIONS)
+       ========================================================= */
+    const practiceItems = [
+      {
+        id: 'q1',
+        type: 'mc',
+        prompt: '1. Pada segitiga siku-siku $PQR$ siku-siku di $Q$, jika $PQ = 8$ cm dan $QR = 6$ cm, maka nilai $\\tan P$ adalah...',
+        hint: 'Gunakan Teorema Pythagoras untuk mencari $PR = 10$ cm. Sisi depan sudut $P$ adalah $QR = 6$ cm, sisi samping adalah $PQ = 8$ cm.',
+        options: ['3/4', '4/3', '3/5', '4/5'],
+        answer: '3/4'
+      },
+      {
+        id: 'q2',
+        type: 'mc',
+        prompt: '2. Manakah pernyataan yang paling tepat mengenai kesebangunan segitiga siku-siku?',
+        hint: 'Ingat eksperimen kanvas pada skala $k$.',
+        options: [
+          'Nilai $\\sin\\theta$ tidak bergantung pada panjang sisi, hanya pada besar sudut $\\theta$',
+          'Jika panjang sisi dikali 2, maka $\\sin\\theta$ juga dikali 2',
+          'Nilai $\\cos\\theta$ selalu lebih besar dari 1',
+          'Segitiga sebangun memiliki sudut lancip yang berbeda'
+        ],
+        answer: 'Nilai $\\sin\\theta$ tidak bergantung pada panjang sisi, hanya pada besar sudut $\\theta$'
+      },
+      {
+        id: 'q3',
+        type: 'input',
+        prompt: '3. (Isian Rasio) Jika $\\cos\\alpha = \\frac{5}{13}$, tuliskan nilai $\\sec\\alpha$ dalam bentuk pecahan $a/b$ (contoh: 13/5).',
+        hint: 'Sekan adalah kebalikan dari kosinus.',
+        answer: '13/5'
+      },
+      {
+        id: 'q4',
+        type: 'input',
+        prompt: '4. (Isian Rasio) Jika $\\sin\\beta = \\frac{4}{5}$, tuliskan nilai $\\csc\\beta$ dalam bentuk pecahan $a/b$.',
+        hint: 'Kosekan adalah kebalikan dari sinus.',
+        answer: '5/4'
+      }
+    ];
+
+    function renderPracticeQuestions() {
+      const container = document.getElementById('practice-questions');
+      container.innerHTML = '';
+
+      practiceItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-sm';
+
+        let inputHtml = '';
+        if (item.type === 'mc') {
+          inputHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">` +
+            item.options.map((opt, i) => `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="${item.id}" value="${escapeAttr(opt)}" class="accent-emerald-700" />
+                <span>${opt}</span>
+              </label>
+            `).join('') +
+            `</div>`;
+        } else {
+          inputHtml = `<input id="input-${item.id}" type="text" placeholder="Ketik jawaban, misal: 13/5" class="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm" />`;
+        }
+
+        card.innerHTML = `
+          <div class="font-bold text-slate-900 text-sm sm:text-base">${item.prompt}</div>
+          ${inputHtml}
+          <div>
+            <button type="button" onclick="toggleHint(${idx})" class="text-xs font-semibold text-amber-700 hover:underline">
+              💡 Lihat Petunjuk Bertahap
+            </button>
+            <div id="hint-${idx}" class="hidden mt-1.5 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+              ${item.hint}
+            </div>
+          </div>
+          <div id="fb-${idx}" class="hidden text-xs sm:text-sm rounded-xl px-3.5 py-2.5 font-medium"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      typesetMath();
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/"/g, '&quot;');
+    }
+
+    function toggleHint(idx) {
+      document.getElementById(`hint-${idx}`).classList.toggle('hidden');
+      typesetMath();
+    }
+
+    function submitPractice() {
+      let correct = 0;
+      practiceItems.forEach((item, idx) => {
+        let userVal = '';
+        if (item.type === 'mc') {
+          const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+          userVal = checked ? checked.value : '';
+        } else {
+          userVal = document.getElementById(`input-${item.id}`).value.trim().replace(/\s+/g, '');
+        }
+
+        const fb = document.getElementById(`fb-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (userVal === item.answer) {
+          correct++;
+          fb.className = 'text-xs sm:text-sm rounded-xl px-3.5 py-2.5 font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200';
+          fb.textContent = 'Tepat sekali! Pembahasan: ' + item.hint;
+        } else {
+          fb.className = 'text-xs sm:text-sm rounded-xl px-3.5 py-2.5 font-semibold bg-amber-50 text-amber-900 border border-amber-200';
+          fb.textContent = `Belum tepat, namun usahamu sangat berharga. Jawaban: ${item.answer} (${item.hint})`;
+        }
+      });
+
+      const score = Math.round((correct / practiceItems.length) * 100);
+      state.progress.practiceScore = Math.max(state.progress.practiceScore, score);
+      if (!state.progress.berlatihDone) {
+        state.progress.berlatihDone = true;
+        state.progress.points += score;
+      }
+      if (!state.progress.completedAt && state.progress.belajarDone && state.progress.bermainDone && state.progress.berlatihDone) {
+        state.progress.completedAt = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      saveState();
+
+      document.getElementById('practice-score-display').textContent = `${score} / 100`;
+      const banner = document.getElementById('practice-result-banner');
+      banner.textContent = `Nilai kamu: ${score}/100 (${correct}/${practiceItems.length} benar)`;
+      banner.classList.remove('hidden');
+
+      playTone(987.77, 0.24, 'triangle');
+      refreshMenuUI();
+
+      if (state.progress.belajarDone && state.progress.bermainDone && state.progress.berlatihDone) {
+        showToast('Selamat! Semua tahap selesai. Sertifikatmu sudah terbuka!', 'success');
+        setTimeout(() => openCertificateModal(), 650);
+      }
+    }
+
+    /* =========================================================
+       PROGRESS MODAL & CERTIFICATE EXPORT (PDF / PNG)
+       ========================================================= */
+    function refreshProgressModal() {
+      const p = state.progress;
+      document.getElementById('prog-name').textContent = state.student.name || 'Belum diisi';
+      document.getElementById('prog-class').textContent = state.student.className ? `Kelas ${state.student.className}` : '-';
+      document.getElementById('prog-points').textContent = p.points;
+      document.getElementById('prog-belajar').textContent = p.belajarDone ? '✓ Selesai' : 'Belum';
+      document.getElementById('prog-bermain').textContent = p.bermainDone ? `✓ Selesai (Skor ${p.gameScore})` : 'Belum';
+      document.getElementById('prog-berlatih').textContent = p.berlatihDone ? `✓ Selesai (Nilai ${p.practiceScore}/100)` : 'Belum';
+    }
+
+    async function exportProgressPDF() {
+      try {
+        const area = document.getElementById('progress-export-area');
+        const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff' });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfW = pdf.internal.pageSize.getWidth() - 24;
+        const pdfH = (canvas.height * pdfW) / canvas.width;
+        pdf.setFontSize(14);
+        pdf.text('Rekap Progres Belajar - MPI Trigonometri', 12, 18);
+        pdf.addImage(imgData, 'PNG', 12, 24, pdfW, pdfH);
+        pdf.save('Progres-MPI-Trigonometri.pdf');
+        showToast('Progres PDF berhasil diunduh.', 'success');
+      } catch (e) {
+        showToast('Gagal mengekspor PDF. Pastikan koneksi CDN aktif.', 'warn');
+      }
+    }
+
+    function openCertificateModal() {
+      const p = state.progress;
+      document.getElementById('cert-name').textContent = state.student.name || 'Peserta Didik';
+      document.getElementById('cert-class').textContent = `Kelas: ${state.student.className || '-'}`;
+      document.getElementById('cert-performance').textContent =
+        `Total Poin: ${p.points} • Skor Game: ${p.gameScore} • Nilai Latihan: ${p.practiceScore}/100`;
+      document.getElementById('cert-date').textContent =
+        p.completedAt || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      openModal('modal-certificate');
+    }
+
+    async function downloadCertificatePNG() {
+      try {
+        const card = document.getElementById('certificate-card');
+        const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#ffffff' });
+        const link = document.createElement('a');
+        link.download = `Sertifikat-${(state.student.name || 'Siswa').replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Sertifikat PNG berhasil diunduh.', 'success');
+      } catch (e) {
+        showToast('Gagal mengunduh PNG.', 'warn');
+      }
+    }
+
+    async function downloadCertificatePDF() {
+      try {
+        const card = document.getElementById('certificate-card');
+        const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#ffffff' });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const ratio = Math.min((pageW - 20) / canvas.width, (pageH - 20) / canvas.height);
+        const w = canvas.width * ratio;
+        const h = canvas.height * ratio;
+        pdf.addImage(imgData, 'PNG', (pageW - w) / 2, (pageH - h) / 2, w, h);
+        pdf.save(`Sertifikat-${(state.student.name || 'Siswa').replace(/\s+/g, '_')}.pdf`);
+        showToast('Sertifikat PDF berhasil diunduh.', 'success');
+      } catch (e) {
+        showToast('Gagal mengunduh PDF.', 'warn');
+      }
+    }
+
+    /* =========================================================
+       RESET PROGRESS
+       ========================================================= */
+    function confirmResetProgress() {
+      const keepSettings = { ...state.settings };
+      state = structuredClone(defaultState);
+      state.settings = keepSettings;
+      saveState();
+      closeModal('modal-reset');
+      showToast('Progres belajar berhasil direset.', 'info');
+      goToStage('cover');
+    }
+
+    /* =========================================================
+       INITIALIZATION & SPLASH SEQUENCE
+       ========================================================= */
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('mod-belajar').classList.contains('hidden')) {
+        resizeAndDrawCanvas();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSettingsUI();
+      refreshMenuUI();
+
+      const bar = document.getElementById('splash-progress');
+      const status = document.getElementById('splash-status');
+      let pct = 0;
+
+      const timer = setInterval(() => {
+        pct += 10;
+        bar.style.width = `${pct}%`;
+        if (pct === 40) status.textContent = 'Memuat kanvas kesebangunan segitiga...';
+        if (pct === 80) status.textContent = 'Menyiapkan MathJax & audio interaktif...';
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => {
+            const splash = document.getElementById('stage-splash');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+              splash.classList.add('hidden');
+              goToStage('cover');
+            }, 450);
+          }, 220);
+        }
+      }, 110);
+    });
+  </script>
+</body>
+</html>
